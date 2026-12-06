@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>5G Eletrônicos | Atacado</title>
-<link rel="icon" href="logo.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a0a0b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="5G Atacado">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root{--bg:#0a0a0b;--bg2:#111113;--card:#161619;--line:#26262b;--tx:#f5f5f6;--mut:#a7a7b0;--or:#ff6a13;--or2:#e85a05;--ok:#2fbf71;--warn:#e8b84a;--bad:#e5484d}
 *{box-sizing:border-box;margin:0}
@@ -15,7 +22,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* login */
 #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
 #login .box{width:100%;max-width:380px;text-align:center}
-#login img{width:120px;margin-bottom:12px}
+#login img{width:132px;height:132px;object-fit:contain;background:#fff;border-radius:28px;padding:10px;margin-bottom:16px;box-shadow:0 8px 30px rgba(0,0,0,.55)}
 #login h1{font-size:1.25rem;margin-bottom:6px}
 #login p{color:var(--mut);font-size:.92rem;margin-bottom:18px}
 #login input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-align:center;font-size:1.1rem;letter-spacing:.2em;margin-bottom:10px}
@@ -26,7 +33,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* header */
 header{position:sticky;top:0;z-index:20;background:rgba(10,10,11,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top{display:flex;align-items:center;gap:10px;padding:10px 0}
-.top img{height:38px}
+.top img{height:44px;width:44px;object-fit:contain;background:#fff;border-radius:11px;padding:3px;box-shadow:0 1px 6px rgba(0,0,0,.45)}
 .top .t{line-height:1.2}.top b{display:block}.top small{color:var(--mut);font-size:.75rem}
 #q{flex:1;min-width:0;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
@@ -183,7 +190,8 @@ function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
 var ST=['Indisponível','Poucas unidades','Disponível'];
 function render(){
   var q=norm($('q').value).split(/\s+/).filter(Boolean),h='',n=0;
-  DATA.produtos.forEach(function(p){
+  var L=DATA.produtos.filter(function(p){return p.s}).concat(DATA.produtos.filter(function(p){return !p.s}));
+  L.forEach(function(p){
     if(cat!=='Todas'&&p.k!==cat)return;if(marca!=='Todas'&&p.m!==marca)return;if(tipo!=='Todos'&&p.t!==tipo)return;if(soDisp&&!p.s)return;
     var nm=norm(p.n+' '+p.m+' '+p.t+' '+p.c);
     for(var i=0;i<q.length;i++)if(nm.indexOf(q[i])<0)return;
