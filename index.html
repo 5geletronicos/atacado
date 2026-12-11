@@ -41,6 +41,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(10,10,11,.96);backdrop-f
 .chip{flex:none;padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:.85rem;cursor:pointer}
 .chip.on{background:var(--or);border-color:var(--or);color:#fff;font-weight:600}
 #fbtn{margin-left:auto;flex:none;padding:9px 14px;border-radius:99px;border:1px solid var(--or);background:transparent;color:var(--or);font-weight:700;font-size:.85rem;cursor:pointer}
+#rbtn{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--fg,#fff);font-size:1.25rem;line-height:1;cursor:pointer;padding:0}
+#rbtn.sp{animation:rg .7s linear infinite}@keyframes rg{to{transform:rotate(360deg)}}
 #fbtn.on{background:var(--or);color:#fff}
 #fn{margin-left:6px;background:#fff;color:var(--or2);border-radius:99px;padding:0 7px;font-size:.75rem}
 #fn:empty{display:none}
@@ -102,7 +104,7 @@ label{display:block;font-size:.8rem;color:var(--mut);margin:14px 0 6px}
 <div id="app" style="display:none">
 <header><div class="wrap">
   <div class="top"><img src="logo.png" alt=""><div class="t"><b>5G Eletrônicos · Atacado</b><small id="upd"></small></div>
-    <button id="fbtn" type="button">☰ Filtrar<span id="fn"></span></button></div>
+    <button id="fbtn" type="button">☰ Filtrar<span id="fn"></span></button><button id="rbtn" type="button" aria-label="Atualizar a página" title="Atualizar">↻</button></div>
   <input id="q" placeholder="Buscar modelo (ex: A17, G14, iPhone 11)" style="width:100%;margin-bottom:10px">
   <div id="fpanel">
     <label>Categoria</label><div class="chips wrapc" id="cats"></div>
@@ -130,7 +132,7 @@ label{display:block;font-size:.8rem;color:var(--mut);margin:14px 0 6px}
 </div></div>
 </div>
 
-<script src="dados.js"></script>
+<script>(function(){var m=location.search.match(/[?&]v=(\d+)/);document.write('<script src="dados.js'+(m?'?v='+m[1]:'')+'"><\/script>')})()</script>
 <script>
 var WA='5513988769097',PW_KEY='5g_at_pw',CART_KEY='5g_at_cart';
 var DATA=null,cart={},marca='Todas',tipo='Todos',pay='Pix';
@@ -235,5 +237,6 @@ $('send').onclick=function(){
 if(window.DADOS){DATA=window.DADOS;$('login').style.display='none';$('app').style.display='block';start();}
 else if(saved)enter(saved,true);
 </script>
+<script>document.getElementById("rbtn").addEventListener("click",function(){this.classList.add("sp");location.replace(location.pathname+"?v="+Date.now())})</script>
 </body>
 </html>
