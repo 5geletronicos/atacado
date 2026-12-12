@@ -92,7 +92,8 @@ label{display:block;font-size:.8rem;color:var(--mut);margin:14px 0 6px}
 </style>
 </head>
 <body>
-<div id="login"><div class="box">
+<div id="splash" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px"><img src="logo.png" alt="5G Eletrônicos" style="width:110px;height:110px;object-fit:contain;background:#fff;border-radius:24px;padding:9px"><div style="color:var(--mut)">Carregando…</div><a id="retry" href="" style="display:none;color:var(--or);font-weight:700">Toque aqui para tentar de novo</a></div>
+<div id="login" style="display:none"><div class="box">
   <img src="logo.png" alt="5G Eletrônicos">
   <h1>Área do lojista · Atacado</h1>
   <p>Digite a senha que recebemos da 5G Eletrônicos para ver os preços e a disponibilidade.</p>
@@ -234,9 +235,10 @@ $('send').onclick=function(){
   m+='\n_Aguardo confirmação de disponibilidade e dados para pagamento._';
   window.location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(m);
 };
-if(window.DADOS){DATA=window.DADOS;$('login').style.display='none';$('app').style.display='block';start();}
-else if(saved)enter(saved,true);
+if(window.DADOS){DATA=window.DADOS;$('splash').style.display='none';$('login').style.display='none';$('app').style.display='block';start();}
+else{$('splash').style.display='none';if(saved)enter(saved,true);else $('login').style.display='flex'}
 </script>
 <script>document.getElementById("rbtn").addEventListener("click",function(){this.classList.add("sp");location.replace(location.pathname+"?v="+Date.now())})</script>
+<script>setTimeout(function(){var s=document.getElementById('splash');if(s&&s.style.display!=='none'){var r=document.getElementById('retry');r.href=location.pathname+'?v='+Date.now();r.style.display='block'}},9000)</script>
 </body>
 </html>
