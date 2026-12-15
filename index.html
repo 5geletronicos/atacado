@@ -236,7 +236,7 @@ $('send').onclick=function(){
   window.location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(m);
 };
 if(window.DADOS){DATA=window.DADOS;$('splash').style.display='none';$('login').style.display='none';$('app').style.display='block';start();}
-else{$('splash').style.display='none';if(saved)enter(saved,true);else $('login').style.display='flex'}
+else{var r=$('retry');r.href=location.pathname+'?v='+Date.now();r.style.display='block'}
 </script>
 <script>document.getElementById("rbtn").addEventListener("click",function(){this.classList.add("sp");location.replace(location.pathname+"?v="+Date.now())})</script>
 <script>setTimeout(function(){var s=document.getElementById('splash');if(s&&s.style.display!=='none'){var r=document.getElementById('retry');r.href=location.pathname+'?v='+Date.now();r.style.display='block'}},9000)</script>
