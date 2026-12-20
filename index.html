@@ -40,7 +40,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(10,10,11,.96);backdrop-f
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:.85rem;cursor:pointer}
 .chip.on{background:var(--or);border-color:var(--or);color:#fff;font-weight:600}
-#fbtn{margin-left:auto;flex:none;padding:9px 14px;border-radius:99px;border:1px solid var(--or);background:transparent;color:var(--or);font-weight:700;font-size:.85rem;cursor:pointer}
+#fbtn{flex:none;padding:9px 14px;border-radius:99px;border:1px solid var(--or);background:transparent;color:var(--or);font-weight:700;font-size:.85rem;cursor:pointer}
 #rbtn{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--fg,#fff);font-size:1.25rem;line-height:1;cursor:pointer;padding:0}
 #rbtn.sp{animation:rg .7s linear infinite}@keyframes rg{to{transform:rotate(360deg)}}
 #fbtn.on{background:var(--or);color:#fff}
@@ -50,7 +50,32 @@ header{position:sticky;top:0;z-index:20;background:rgba(10,10,11,.96);backdrop-f
 #fpanel label{margin:8px 0 6px}
 .wrapc{flex-wrap:wrap;overflow:visible}
 header label{display:block;font-size:.78rem;color:var(--mut)}
-.top .t small{display:block;max-width:190px}
+.top .t{flex:1;min-width:0}.top .t small{display:block}
+.srow{display:flex;gap:8px;margin-bottom:10px}
+#pbtn{flex:none;padding:9px 14px;border-radius:99px;border:0;background:linear-gradient(135deg,#ff7a1a,#e63b0b);color:#fff;font-weight:800;font-size:.85rem;cursor:pointer;box-shadow:0 2px 10px rgba(255,90,10,.45);white-space:nowrap}
+#pbtn.on{background:var(--card);border:1px solid var(--or);color:var(--or);box-shadow:none}
+.phero{margin:14px 0 16px;padding:20px 18px;border-radius:18px;background:radial-gradient(120% 140% at 0% 0%,#ff7a1a 0%,#d9380a 55%,#8c1f05 100%);color:#fff;position:relative;overflow:hidden}
+.phero h2{font-size:1.5rem;font-weight:800;letter-spacing:-.01em}
+.phero p{margin-top:6px;font-size:.92rem;opacity:.95;max-width:560px;line-height:1.4}
+.phero .val{display:inline-block;margin-top:12px;padding:6px 12px;border-radius:99px;background:rgba(0,0,0,.28);font-size:.8rem;font-weight:700}
+.psteps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.psteps div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center;font-size:.76rem;color:var(--mut);line-height:1.3}
+.psteps b{display:flex;width:26px;height:26px;margin:0 auto 6px;border-radius:50%;background:var(--or);color:#fff;align-items:center;justify-content:center;font-size:.85rem}
+#pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding-bottom:20px}
+@media(min-width:700px){#pgrid{grid-template-columns:repeat(3,1fr);gap:16px}.psteps div{font-size:.85rem}}
+@media(min-width:1000px){#pgrid{grid-template-columns:repeat(4,1fr)}}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.pc .pph{position:relative;aspect-ratio:1;background:#fff}
+.pc .pph img{width:100%;height:100%;object-fit:contain;padding:6px}
+.pc .bd{position:absolute;top:8px;left:8px;background:#e5252a;color:#fff;font-weight:800;font-size:.78rem;padding:4px 9px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.pc .pin{padding:11px;display:flex;flex-direction:column;gap:5px;flex:1}
+.pc .pnm{font-size:.84rem;line-height:1.3;min-height:3.3em;font-weight:600}
+.pc .old{font-size:.78rem;color:var(--mut);text-decoration:line-through}
+.pc .new{font-size:1.45rem;font-weight:800;color:var(--or);line-height:1}.pc .new small{font-size:.72rem;color:var(--mut);font-weight:500}
+.pc .mn{align-self:flex-start;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(255,106,19,.15);color:var(--or)}
+.pc .sv{font-size:.72rem;color:var(--ok)}
+.pfoot{font-size:.76rem;color:var(--mut);text-align:center;padding:4px 0 18px;line-height:1.5}
+
 .note{font-size:.78rem;color:var(--mut);padding:10px 0}
 /* grid */
 #grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding-bottom:20px}
@@ -104,19 +129,26 @@ label{display:block;font-size:.8rem;color:var(--mut);margin:14px 0 6px}
 
 <div id="app" style="display:none">
 <header><div class="wrap">
-  <div class="top"><img src="logo.png" alt=""><div class="t"><b>5G Eletrônicos · Atacado</b><small id="upd"></small></div>
-    <button id="fbtn" type="button">☰ Filtrar<span id="fn"></span></button><button id="rbtn" type="button" aria-label="Atualizar a página" title="Atualizar">↻</button></div>
-  <input id="q" placeholder="Buscar modelo (ex: A17, G14, iPhone 11)" style="width:100%;margin-bottom:10px">
+  <div class="top"><img src="logo.png" alt=""><div class="t"><b>5G Eletrônicos</b><small id="upd"></small></div>
+    <button id="pbtn" type="button" style="display:none">🔥 Promoções</button><button id="rbtn" type="button" aria-label="Atualizar a página" title="Atualizar">↻</button></div>
+  <div id="hsearch"><div class="srow"><input id="q" placeholder="Buscar modelo (ex: A17, G14, iPhone 11)"><button id="fbtn" type="button">☰ Filtrar<span id="fn"></span></button></div>
   <div id="fpanel">
     <label>Categoria</label><div class="chips wrapc" id="cats"></div>
     <label>Marca</label><div class="chips wrapc" id="marcas"></div>
     <div id="tipobox"><label>Tipo de tela</label><div class="chips wrapc" id="tipos"></div></div>
     <label>Disponibilidade</label><div class="chips wrapc" id="disp"></div>
     <div style="display:flex;gap:8px;margin:12px 0 10px"><button class="btn" style="padding:10px" id="fclear" type="button">Limpar filtros</button><button class="btn" style="padding:10px;background:var(--card);border:1px solid var(--line)" id="fclose" type="button">Fechar</button></div>
-  </div>
+  </div></div>
 </div></header>
-<div class="wrap">
-  <p class="note">Disponibilidade sujeita a confirmação. Um atendente confere o estoque e o pagamento no WhatsApp antes de fechar o pedido.</p>
+<div class="wrap" id="pview" style="display:none">
+  <div class="phero"><h2>Promoções da semana</h2><p>Preços especiais em acessórios com bastante estoque. Quanto mais você leva, mais a sua loja ganha.</p><span class="val" id="pval"></span></div>
+  <div class="psteps"><div><b>1</b>Escolha os produtos</div><div><b>2</b>Respeite o pedido mínimo de cada um</div><div><b>3</b>Finalize pelo WhatsApp</div></div>
+  <div class="chips wrapc" id="pcats" style="margin-bottom:12px"></div>
+  <div id="pgrid"></div>
+  <p class="pfoot">Preços e quantidades mínimas válidos enquanto durar o estoque.<br>Um atendente confirma a disponibilidade e o pagamento no WhatsApp antes de fechar o pedido.</p>
+</div>
+<div class="wrap" id="cview">
+  <p class="note">Estoque atualizado de manhã; pode acabar durante o dia. Disponibilidade sujeita a confirmação. Um atendente confere o estoque e o pagamento no WhatsApp antes de fechar o pedido.</p>
   <div id="grid"></div><div id="empty">Nenhum produto encontrado. Tente outra busca.</div>
 </div>
 <div id="bar"><button class="btn" id="open"><span id="cn"></span><span id="ct"></span></button></div>
@@ -166,7 +198,15 @@ function brl(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]})}
 function start(){
   DATA.produtos.forEach(function(p){MAP[p.c]=p});
-  $('upd').textContent='Estoque de '+DATA.data+' · atualizado de manhã (pode acabar durante o dia)';
+  PR=(DATA.promo&&DATA.promo.itens)||[];
+  PR.forEach(function(p){p.s=2;p.promo=1;MAP[p.c]=p});
+  if(PR.length){$('pbtn').style.display='inline-block';$('pbtn').onclick=function(){setView(pview?'cat':'promo')};
+    var pk=['Todas'];PR.forEach(function(p){if(pk.indexOf(p.k)<0)pk.push(p.k)});
+    chips('pcats',pk,function(v){pcat=v;renderPromo()},'Todas');
+    $('pval').textContent='Válido até '+DATA.promo.ate+' ou enquanto durar o estoque';
+    window.addEventListener('hashchange',function(){setView(location.hash==='#promocoes'?'promo':'cat',1)});
+    if(location.hash==='#promocoes')setView('promo',1);}
+  $('upd').textContent='Atacado · estoque de '+DATA.data;
   var saved=ls(function(){return JSON.parse(localStorage.getItem(CART_KEY)||'{}')})||{};
   Object.keys(saved).forEach(function(c){if(MAP[c]&&MAP[c].s>0)cart[c]=saved[c]});
   chips('cats',['Todas'].concat(uniq('k')),function(v){cat=v;tipobox();count();render()},'Todas');
@@ -180,7 +220,23 @@ function start(){
     tipobox();count();render()};
   $('q').oninput=render;tipobox();render();bar();
 }
-var cat='Todas',soDisp=false;
+var cat='Todas',soDisp=false,PR=[],pview=false,pcat='Todas';
+function setView(v,nohash){
+  pview=(v==='promo');
+  $('pview').style.display=pview?'block':'none';$('cview').style.display=pview?'none':'block';$('hsearch').style.display=pview?'none':'block';
+  $('pbtn').textContent=pview?'← Catálogo':'🔥 Promoções';$('pbtn').classList.toggle('on',pview);
+  if(pview){renderPromo();window.scrollTo(0,0)}else render();
+  if(!nohash){try{history.replaceState(null,'',pview?'#promocoes':location.pathname+location.search)}catch(e){}}
+}
+function renderPromo(){
+  var h='';
+  PR.forEach(function(p){
+    if(pcat!=='Todas'&&p.k!==pcat)return;
+    var d=Math.round((1-p.p/p.p0)*100),sv=(p.p0-p.p)*p.min;
+    h+='<div class="pc"><div class="pph"><span class="bd">-'+d+'%</span><img loading="lazy" src="'+p.i+'" alt=""></div><div class="pin"><div class="pnm">'+esc(p.n)+'</div><div class="old">De '+brl(p.p0)+'</div><div class="new">'+brl(p.p)+' <small>cada</small></div><span class="mn">Mínimo: '+p.min+' un.</span><div class="sv">Você economiza '+brl(sv)+' no pedido mínimo</div><div class="add" id="ad'+p.c+'">'+addHtml(p)+'</div></div></div>';
+  });
+  $('pgrid').innerHTML=h;
+}
 function tipobox(){$('tipobox').style.display=(cat==='Todas'||cat==='Frontais')?'block':'none'}
 function count(){var n=(cat!=='Todas')+(marca!=='Todas')+(tipo!=='Todos')+soDisp;$('fn').textContent=n||'';$('fbtn').classList.toggle('on',n>0)}
 function uniq(k){var o={};DATA.produtos.forEach(function(p){o[p[k]]=1});return Object.keys(o).sort()}
@@ -206,11 +262,13 @@ function render(){
 function addHtml(p){
   if(!p.s)return '<button class="a" disabled>Indisponível</button>';
   var q=cart[p.c]||0;
-  if(!q)return '<button class="a" onclick="chg(\''+p.c+'\',1)">Adicionar</button>';
+  if(!q)return '<button class="a" onclick="chg(\''+p.c+'\',1)">'+'Adicionar'+'</button>';
   return '<div class="q"><button onclick="chg(\''+p.c+'\',-1)">−</button><span>'+q+'</span><button onclick="chg(\''+p.c+'\',1)">+</button></div>';
 }
 function chg(c,d){
-  var q=(cart[c]||0)+d;if(q<=0)delete cart[c];else cart[c]=Math.min(q,999);
+  var pp=MAP[c],cur=cart[c]||0,q;
+  if(pp&&pp.promo){q=d>0?(cur?cur+1:pp.min):(cur-1<pp.min?0:cur-1)}else q=cur+d;
+  if(q<=0)delete cart[c];else cart[c]=Math.min(q,999);
   ls(function(){localStorage.setItem(CART_KEY,JSON.stringify(cart))});
   var el=$('ad'+c);if(el)el.innerHTML=addHtml(MAP[c]);
   bar();if($('sheet').style.display==='flex')lines();
@@ -219,7 +277,7 @@ function totals(){var n=0,t=0;Object.keys(cart).forEach(function(c){n+=cart[c];t
 function bar(){var r=totals();$('bar').style.display=r[0]?'block':'none';$('cn').textContent='Ver pedido · '+r[0]+(r[0]===1?' item':' itens');$('ct').textContent=brl(r[1])}
 function lines(){
   var h='';Object.keys(cart).forEach(function(c){var p=MAP[c];
-    h+='<div class="li"><div class="n">'+esc(p.n)+'<small>'+brl(p.p)+' cada</small></div><div class="q"><button onclick="chg(\''+c+'\',-1)">−</button><span>'+cart[c]+'</span><button onclick="chg(\''+c+'\',1)">+</button></div></div>'});
+    h+='<div class="li"><div class="n">'+esc(p.n)+'<small>'+brl(p.p)+' cada'+(p.promo?' · promoção, mín. '+p.min+' un.':'')+'</small></div><div class="q"><button onclick="chg(\''+c+'\',-1)">−</button><span>'+cart[c]+'</span><button onclick="chg(\''+c+'\',1)">+</button></div></div>'});
   $('lines').innerHTML=h||'<p class="fine">Seu pedido está vazio.</p>';$('tt').textContent=brl(totals()[1]);
   if(!Object.keys(cart).length)$('sheet').style.display='none';
 }
@@ -229,7 +287,7 @@ $('close').onclick=function(){$('sheet').style.display='none'};
 $('send').onclick=function(){
   var cli=$('cli').value.trim();if(!cli){$('cli').focus();$('cli').style.borderColor='#e5484d';return}
   var m='*Pedido de atacado - 5G Eletrônicos*\nCliente/Loja: '+cli+'\nPagamento: '+pay+'\n\n';
-  Object.keys(cart).forEach(function(c){var p=MAP[c];m+=cart[c]+'x '+p.n+' (cód. '+c+') - '+brl(p.p)+' = '+brl(cart[c]*p.p)+'\n'});
+  Object.keys(cart).forEach(function(c){var p=MAP[c];m+=cart[c]+'x '+p.n+(p.promo?' [PROMOÇÃO]':'')+' (cód. '+c+') - '+brl(p.p)+' = '+brl(cart[c]*p.p)+'\n'});
   m+='\n*Total estimado: '+brl(totals()[1])+'*\n';
   var o=$('obs').value.trim();if(o)m+='Obs.: '+o+'\n';
   m+='\n_Aguardo confirmação de disponibilidade e dados para pagamento._';
